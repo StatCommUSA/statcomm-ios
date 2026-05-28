@@ -249,7 +249,6 @@
                                 <buttonConfiguration key="configuration" style="filled" title="TALK"/>
                                 <connections>
                                     <action selector="pttPress:" destination="XmI-4m-tEY" eventType="touchDown" id="YZe-YT-Cqy"/>
-                                    <action selector="pttPress:" destination="XmI-4m-tEY" eventType="touchUpInside" id="ht1-kW-QeZ"/>
                                     <action selector="pttRelease:" destination="XmI-4m-tEY" eventType="touchUpInside" id="tFG-2c-nmW"/>
                                 </connections>
                             </button>

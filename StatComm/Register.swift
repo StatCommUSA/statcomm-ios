@@ -22,6 +22,8 @@ class Register: UIViewController, PHPickerViewControllerDelegate, ASAuthorizatio
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        AppTheme.applyBase(to: view)
+        styleScreen()
         
         // Set delegates
         emailTextField.delegate = self
@@ -256,6 +258,33 @@ class Register: UIViewController, PHPickerViewControllerDelegate, ASAuthorizatio
         DispatchQueue.main.async {
             self.messageLabel?.text = text
             self.messageLabel?.textColor = success ? UIColor.systemGreen : UIColor.systemRed
+        }
+    }
+
+    private func styleScreen() {
+        AppTheme.styleTextField(emailTextField, placeholder: "Email address")
+        AppTheme.styleTextField(passwordTextField, placeholder: "Password")
+        AppTheme.styleTextField(confirmPasswordTextField, placeholder: "Confirm password")
+
+        avatarImageView.backgroundColor = AppTheme.panel
+        avatarImageView.layer.borderWidth = 2
+        avatarImageView.layer.borderColor = UIColor.white.withAlphaComponent(0.20).cgColor
+
+        messageLabel?.font = .systemFont(ofSize: 15, weight: .semibold)
+        messageLabel?.numberOfLines = 0
+
+        for case let label as UILabel in view.subviews where label !== messageLabel {
+            label.textColor = AppTheme.mutedText
+            label.font = .systemFont(ofSize: 15, weight: .medium)
+        }
+
+        for case let button as UIButton in view.subviews {
+            let title = button.configuration?.title ?? button.title(for: .normal)
+            if title == "Register" {
+                AppTheme.stylePrimaryButton(button, title: title)
+            } else {
+                AppTheme.styleSecondaryButton(button, title: title)
+            }
         }
     }
 }

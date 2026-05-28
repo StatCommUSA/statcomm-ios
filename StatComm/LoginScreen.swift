@@ -14,6 +14,8 @@ class LoginScreen: UIViewController {
     @IBOutlet weak var errorLabel: UILabel!
     override func viewDidLoad() {
         super.viewDidLoad()
+        AppTheme.applyBase(to: view)
+        styleScreen()
         
         //MAKE KEYBOARD DISAPPEAR WITH SCREEN TAP
         let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
@@ -21,6 +23,7 @@ class LoginScreen: UIViewController {
         view.addGestureRecognizer(tap)
         
         emailAddressField.textContentType = .username
+        emailAddressField.keyboardType = .emailAddress
         passwordField.textContentType = .password
     }
     
@@ -74,5 +77,27 @@ class LoginScreen: UIViewController {
     @objc func dismissKeyboard() {
         view.endEditing(true)
     }
-}
 
+    private func styleScreen() {
+        AppTheme.styleTextField(emailAddressField, placeholder: "Email address")
+        AppTheme.styleTextField(passwordField, placeholder: "Password")
+
+        errorLabel.textColor = .systemRed
+        errorLabel.font = .systemFont(ofSize: 15, weight: .semibold)
+        errorLabel.numberOfLines = 0
+
+        for case let label as UILabel in view.subviews where label !== errorLabel {
+            label.textColor = AppTheme.mutedText
+            label.font = .systemFont(ofSize: 15, weight: .medium)
+        }
+
+        for case let button as UIButton in view.subviews {
+            let title = button.configuration?.title ?? button.title(for: .normal)
+            if title == "LOGIN" {
+                AppTheme.stylePrimaryButton(button, title: title)
+            } else {
+                AppTheme.styleSecondaryButton(button, title: title)
+            }
+        }
+    }
+}

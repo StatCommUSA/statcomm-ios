@@ -315,12 +315,11 @@ extension StatCommAPI: RoomDelegate {
     }
 
     func pttPress() {
-        guard let publication = self.localAudioPublication else {
+        guard self.localAudioPublication != nil else {
             print("❌ Publication not ready")
             return
         }
 
-        // 🔊 Play your custom PTT sound
         playPTTSound()
 
         Task {
@@ -339,7 +338,7 @@ extension StatCommAPI: RoomDelegate {
     }
 
     func pttRelease() {
-        guard let publication = self.localAudioPublication else {
+        guard self.localAudioPublication != nil else {
             print("❌ Publication not ready")
             return
         }
@@ -368,8 +367,11 @@ extension StatCommAPI: RoomDelegate {
         }
 
         do {
-            pttSoundPlayer = try AVAudioPlayer(contentsOf: url)
-            pttSoundPlayer?.prepareToPlay()
+            if pttSoundPlayer == nil {
+                pttSoundPlayer = try AVAudioPlayer(contentsOf: url)
+                pttSoundPlayer?.prepareToPlay()
+            }
+            pttSoundPlayer?.currentTime = 0
             pttSoundPlayer?.play()
         } catch {
             print("❌ Failed to play custom sound: \(error)")
@@ -424,7 +426,7 @@ extension StatCommAPI {
         let loginResponse = try JSONDecoder().decode(LoginResponse.self, from: data)
         let user = loginResponse.user
 
-        UserDefaults.standard.set(loginResponse.token, forKey: "loginToken")
+        SecureStore.loginToken = loginResponse.token
         UserDefaults.standard.set(user.id, forKey: "userId")
         UserDefaults.standard.set(user.role, forKey: "userRole")
         UserDefaults.standard.set(user.send_location == 1, forKey: "sendLocation")
@@ -456,7 +458,7 @@ extension StatCommAPI {
     }
 
     func fetchLiveKitToken(channelId: String) async throws -> String {
-        guard let token = UserDefaults.standard.string(forKey: "loginToken") else {
+        guard let token = SecureStore.loginToken else {
             print("❌ Missing login token")
             throw StatCommAPIError.invalidURL
         }
@@ -497,7 +499,7 @@ extension StatCommAPI {
     }
 
     func validateToken() async -> Bool {
-        guard let token = UserDefaults.standard.string(forKey: "loginToken"),
+        guard let token = SecureStore.loginToken,
               let url = URL(string: "https://app.statcomm.net/api/validate-token") else {
             return false
         }
@@ -515,7 +517,7 @@ extension StatCommAPI {
     }
 
     func updateLocation(latitude: Double, longitude: Double) async {
-        guard let token = UserDefaults.standard.string(forKey: "loginToken"),
+        guard let token = SecureStore.loginToken,
               let url = URL(string: "https://app.statcomm.net/api/update-location") else { return }
 
         var request = URLRequest(url: url)
@@ -537,7 +539,7 @@ extension StatCommAPI {
     }
 
     func sendHeartbeat() {
-        guard let token = UserDefaults.standard.string(forKey: "loginToken"),
+        guard let token = SecureStore.loginToken,
               let url = URL(string: "https://app.statcomm.net/api/heartbeat") else {
             print("❌ Heartbeat skipped (missing token or bad URL)")
             return

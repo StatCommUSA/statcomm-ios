@@ -1,22 +1,22 @@
 import UIKit
 import WebKit
 import OneSignalFramework
-import AVFoundation
 
 class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, ChannelSelectDelegate {
 
     @IBOutlet weak var channelNameLabel: UILabel!
     @IBOutlet weak var webView: WKWebView!
     @IBOutlet weak var pttButton: UIButton!
-    var pttSoundPlayer: AVAudioPlayer?
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        AppTheme.applyBase(to: view)
         setupWebView()
         setupChannelLabelTap()
+        setupPTTButton()
         validateSessionAndLoadWeb()
         attemptLiveKitReconnect()
-        setupPTTSound()
+        updateRadioUI(connected: false, name: "Radio Disconnected")
         
         NotificationCenter.default.addObserver(
             self,
@@ -47,39 +47,22 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
 
     func didSelectChannel(name: String) {
         print("✅ WebView: selected channel \(name)")
-        channelNameLabel.text = name
-        channelNameLabel.backgroundColor = .systemGreen
-        channelNameLabel.textColor = .white
+        updateRadioUI(connected: true, name: name)
         pttButton.isEnabled = true
         saveLiveKitToken()
     }
 
     func didConnectToDefaultChannel(name: String) {
         print("✅ WebView: connected to default channel \(name)")
-        channelNameLabel.text = name
-        channelNameLabel.backgroundColor = .systemGreen
-        channelNameLabel.textColor = .white
+        updateRadioUI(connected: true, name: name)
         pttButton.isEnabled = true
         saveLiveKitToken()
     }
 
     func didDisconnect() {
         print("❌ WebView: disconnected from LiveKit")
-        channelNameLabel.text = "Radio Disconnected"
-        channelNameLabel.backgroundColor = .systemRed
-        channelNameLabel.textColor = .white
+        updateRadioUI(connected: false, name: "Radio Disconnected")
         pttButton.isEnabled = false
-    }
-    
-    func setupPTTSound() {
-        if let url = Bundle.main.url(forResource: "beep-1", withExtension: "mp3") {
-            do {
-                pttSoundPlayer = try AVAudioPlayer(contentsOf: url)
-                pttSoundPlayer?.prepareToPlay()
-            } catch {
-                print("❌ Failed to load PTT sound: \(error.localizedDescription)")
-            }
-        }
     }
 
     // MARK: - Setup Methods
@@ -92,6 +75,10 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(channelLabelTapped))
         channelNameLabel.isUserInteractionEnabled = true
         channelNameLabel.addGestureRecognizer(tapGesture)
+    }
+
+    func setupPTTButton() {
+        pttButton.addTarget(self, action: #selector(pttRelease(_:)), for: [.touchUpOutside, .touchCancel])
     }
 
     // MARK: - Token & Session
@@ -110,7 +97,7 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
     }
 
     func loadWebViewWithToken() {
-        guard let token = UserDefaults.standard.string(forKey: "loginToken"),
+        guard let token = SecureStore.loginToken,
               let url = URL(string: "https://app.statcomm.net") else {
             print("❌ Could not load web view — missing token or URL")
             return
@@ -182,6 +169,7 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
 
     func handleLogout() {
         print("📢 JavaScript triggered logout")
+        SecureStore.clearSession()
         if let appDomain = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: appDomain)
         }
@@ -190,6 +178,11 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
         DispatchQueue.main.async {
             self.performSegue(withIdentifier: "logoutSegue", sender: self)
         }
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+        webView?.configuration.userContentController.removeScriptMessageHandler(forName: "logoutHandler")
     }
 
     // MARK: - UI Interactions
@@ -208,14 +201,20 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
 
     @IBAction func pttPress(_ sender: Any) {
         StatCommAPI.shared.pttPress()
-        channelNameLabel.backgroundColor = .systemRed
-        pttSoundPlayer?.currentTime = 0
-        pttSoundPlayer?.play()
+        channelNameLabel.backgroundColor = AppTheme.danger
     }
 
     @IBAction func pttRelease(_ sender: Any) {
         StatCommAPI.shared.pttRelease()
-        channelNameLabel.backgroundColor = .systemGreen
+        channelNameLabel.backgroundColor = AppTheme.primary
+    }
+
+    private func updateRadioUI(connected: Bool, name: String) {
+        channelNameLabel.text = name
+        AppTheme.styleStatusLabel(channelNameLabel, connected: connected)
+        AppTheme.stylePrimaryButton(pttButton, title: "TALK")
+        pttButton.backgroundColor = connected ? AppTheme.primary : UIColor.systemGray
+        pttButton.alpha = connected ? 1.0 : 0.55
     }
 
     func showLoginOrAlert() {

@@ -37,8 +37,6 @@
         <string>StatComm.StatComm.tokenrefresh</string>
     </array>
 
-    <key>NSCameraUsageDescription</key>
-    <string>StatComm uses the camera for future video features and testing.</string>
     
     <key>NSMicrophoneUsageDescription</key>
     <string>This app uses your microphone for push-to-talk communication between EMS teams and hospitals.</string>

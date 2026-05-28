@@ -30,13 +30,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func sceneWillEnterForeground(_ scene: UIScene) {
         Task {
-            if let token = UserDefaults.standard.string(forKey: "loginToken") {
+            if SecureStore.loginToken != nil {
                 let isValid = await StatCommAPI.shared.validateToken()
 
                 await MainActor.run {
                     if isValid {
-                        if let userId = UserDefaults.standard.string(forKey: "userId") {
-                            OneSignal.login(userId)
+                        let userId = UserDefaults.standard.integer(forKey: "userId")
+                        if userId > 0 {
+                            OneSignal.login("\(userId)")
                         }
 
                         if UserDefaults.standard.bool(forKey: "sendLocation") {

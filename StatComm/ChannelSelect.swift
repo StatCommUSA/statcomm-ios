@@ -28,6 +28,11 @@ class ChannelSelect: UIViewController, UITableViewDelegate, UITableViewDataSourc
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        AppTheme.applyBase(to: view)
+        tableView.backgroundColor = AppTheme.panel
+        tableView.separatorColor = UIColor.white.withAlphaComponent(0.10)
+        tableView.layer.cornerRadius = 12
+        tableView.layer.masksToBounds = true
         tableView.delegate = self
         tableView.dataSource = self
         fetchChannels()
@@ -46,7 +51,7 @@ class ChannelSelect: UIViewController, UITableViewDelegate, UITableViewDataSourc
     // MARK: - Networking
 
     func fetchChannels() {
-        guard let token = UserDefaults.standard.string(forKey: "loginToken"),
+        guard let token = SecureStore.loginToken,
               let url = URL(string: "https://app.statcomm.net/api/radio-channels") else {
             print("❌ Invalid URL or token")
             return
@@ -83,6 +88,10 @@ class ChannelSelect: UIViewController, UITableViewDelegate, UITableViewDataSourc
         let channel = channels[indexPath.row]
         let cell = tableView.dequeueReusableCell(withIdentifier: "ChannelCell") ?? UITableViewCell(style: .default, reuseIdentifier: "ChannelCell")
         cell.textLabel?.text = channel.displayName
+        cell.textLabel?.font = .systemFont(ofSize: 16, weight: .medium)
+        cell.textLabel?.textColor = AppTheme.text
+        cell.backgroundColor = AppTheme.panel
+        cell.tintColor = AppTheme.primary
 
         let isConnected = StatCommAPI.shared.room?.connectionState == .connected
         let isSelectedChannel = (channel.id == selectedChannelId)
@@ -184,22 +193,15 @@ class ChannelSelect: UIViewController, UITableViewDelegate, UITableViewDataSourc
         let isConnected = (StatCommAPI.shared.room?.connectionState == .connected) ?? false
         print("🔄 Updating button — isConnected: \(isConnected)")
 
-        // Remove configuration if present
         connectButton.configuration = nil
 
-        // Title and color
         connectButton.setTitle(isConnected ? "DISCONNECT" : "CONNECT", for: .normal)
         connectButton.setTitleColor(.white, for: .normal)
-
-        // Background color
-        connectButton.backgroundColor = isConnected ? .systemRed : .systemGreen
-
-        // Styling
-        connectButton.layer.cornerRadius = 8
+        connectButton.backgroundColor = isConnected ? AppTheme.danger : AppTheme.primary
+        connectButton.titleLabel?.font = .systemFont(ofSize: 16, weight: .bold)
+        connectButton.layer.cornerRadius = 10
         connectButton.layer.masksToBounds = true
         connectButton.layer.borderWidth = 0
-
-        // Prevent system tint override
         connectButton.tintColor = .clear
     }
     
