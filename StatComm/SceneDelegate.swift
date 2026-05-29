@@ -6,7 +6,6 @@
 //
 
 import UIKit
-import OneSignalFramework
 import AVKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
@@ -35,10 +34,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
                 await MainActor.run {
                     if isValid {
-                        let userId = UserDefaults.standard.integer(forKey: "userId")
-                        if userId > 0 {
-                            OneSignal.login("\(userId)")
-                        }
+                        PushNotificationCoordinator.syncExternalUserId()
 
                         if UserDefaults.standard.bool(forKey: "sendLocation") {
                             LocationCoordinator.shared.start()

@@ -20,70 +20,70 @@
             landmarkType = "3">
             <Locations>
                <Location
-                  uuid = "0F9B2F11-D523-4E72-A306-27D90D817B6B - 128c87d37ad9dafc"
+                  uuid = "0F9B2F11-D523-4E72-A306-27D90D817B6B - 614a26544994c619"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
                   symbolName = "StatComm.Register.messageLabel.getter : Swift.Optional&lt;__C.UILabel&gt;"
                   moduleName = "StatComm.debug.dylib"
                   usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/chris/Desktop/StatComm/StatComm/Register.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "0"
-                  endingLineNumber = "0">
-               </Location>
-               <Location
-                  uuid = "0F9B2F11-D523-4E72-A306-27D90D817B6B - 7a74d6e543cb1e88"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "StatComm.Register.messageLabel.setter : Swift.Optional&lt;__C.UILabel&gt;"
-                  moduleName = "StatComm.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/chris/Desktop/StatComm/StatComm/Register.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "0"
-                  endingLineNumber = "0">
-               </Location>
-               <Location
-                  uuid = "0F9B2F11-D523-4E72-A306-27D90D817B6B - a7e36c8b30872401"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "StatComm.Register.messageLabel.modify : Swift.Optional&lt;__C.UILabel&gt;"
-                  moduleName = "StatComm.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/chris/Desktop/StatComm/StatComm/Register.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "0"
-                  endingLineNumber = "0">
-               </Location>
-               <Location
-                  uuid = "0F9B2F11-D523-4E72-A306-27D90D817B6B - 620c908c5eb9e23f"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "StatComm.Register.init(nibName: Swift.Optional&lt;Swift.String&gt;, bundle: Swift.Optional&lt;__C.NSBundle&gt;) -&gt; StatComm.Register"
-                  moduleName = "StatComm.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/chris/Desktop/StatComm/StatComm/Register.swift"
+                  urlString = "file:///Users/chris/Documents/GitHub/statcomm-ios/StatComm/Register.swift"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "20"
                   endingLineNumber = "20">
                </Location>
                <Location
-                  uuid = "0F9B2F11-D523-4E72-A306-27D90D817B6B - 9b9ad52fc290f5e6"
+                  uuid = "0F9B2F11-D523-4E72-A306-27D90D817B6B - 9b277627086026d"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "StatComm.Register.messageLabel.setter : Swift.Optional&lt;__C.UILabel&gt;"
+                  moduleName = "StatComm.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/chris/Documents/GitHub/statcomm-ios/StatComm/Register.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "20"
+                  endingLineNumber = "20">
+               </Location>
+               <Location
+                  uuid = "0F9B2F11-D523-4E72-A306-27D90D817B6B - d425cd0c03ca38e4"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "StatComm.Register.messageLabel.modify : Swift.Optional&lt;__C.UILabel&gt;"
+                  moduleName = "StatComm.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/chris/Documents/GitHub/statcomm-ios/StatComm/Register.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "20"
+                  endingLineNumber = "20">
+               </Location>
+               <Location
+                  uuid = "0F9B2F11-D523-4E72-A306-27D90D817B6B - 11ca310b6df4fc4e"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "StatComm.Register.init(nibName: Swift.Optional&lt;Swift.String&gt;, bundle: Swift.Optional&lt;__C.NSBundle&gt;) -&gt; StatComm.Register"
+                  moduleName = "StatComm.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/chris/Documents/GitHub/statcomm-ios/StatComm/Register.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "20"
+                  endingLineNumber = "20">
+               </Location>
+               <Location
+                  uuid = "0F9B2F11-D523-4E72-A306-27D90D817B6B - e85c74a8f1ddeb97"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
                   symbolName = "StatComm.Register.init(coder: __C.NSCoder) -&gt; Swift.Optional&lt;StatComm.Register&gt;"
                   moduleName = "StatComm.debug.dylib"
                   usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/chris/Desktop/StatComm/StatComm/Register.swift"
+                  urlString = "file:///Users/chris/Documents/GitHub/statcomm-ios/StatComm/Register.swift"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "20"

@@ -1,5 +1,4 @@
 import Foundation
-import OneSignalFramework
 import LiveKit
 import UIKit
 import AVFoundation
@@ -436,7 +435,7 @@ extension StatCommAPI {
             UserDefaults.standard.set(channelId, forKey: "radioChannel")
         }
 
-        OneSignal.login("\(user.id)")
+        PushNotificationCoordinator.syncExternalUserId()
         
         return loginResponse
     }

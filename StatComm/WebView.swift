@@ -1,6 +1,5 @@
 import UIKit
 import WebKit
-import OneSignalFramework
 
 class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, ChannelSelectDelegate {
 
@@ -69,6 +68,9 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
 
     func setupWebView() {
         webView.configuration.userContentController.add(self, name: "logoutHandler")
+        webView.configuration.userContentController.add(self, name: "iosLogout")
+        webView.configuration.userContentController.add(self, name: "nativeLogout")
+        injectLogoutBridge()
     }
 
     func setupChannelLabelTap() {
@@ -88,6 +90,7 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
             let isValid = await StatCommAPI.shared.validateToken()
             await MainActor.run {
                 if isValid {
+                    PushNotificationCoordinator.syncExternalUserId()
                     self.loadWebViewWithToken()
                 } else {
                     self.showLoginOrAlert()
@@ -162,7 +165,7 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
     // MARK: - WKScriptMessageHandler
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        if message.name == "logoutHandler" {
+        if ["logoutHandler", "iosLogout", "nativeLogout"].contains(message.name) {
             handleLogout()
         }
     }
@@ -174,7 +177,7 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
             UserDefaults.standard.removePersistentDomain(forName: appDomain)
         }
         UserDefaults.standard.synchronize()
-        OneSignal.logout()
+        PushNotificationCoordinator.logout()
         DispatchQueue.main.async {
             self.performSegue(withIdentifier: "logoutSegue", sender: self)
         }
@@ -183,6 +186,8 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
     deinit {
         NotificationCenter.default.removeObserver(self)
         webView?.configuration.userContentController.removeScriptMessageHandler(forName: "logoutHandler")
+        webView?.configuration.userContentController.removeScriptMessageHandler(forName: "iosLogout")
+        webView?.configuration.userContentController.removeScriptMessageHandler(forName: "nativeLogout")
     }
 
     // MARK: - UI Interactions
@@ -223,5 +228,46 @@ class WebView: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, C
             self.navigationController?.popToRootViewController(animated: true)
         })
         present(alert, animated: true)
+    }
+
+    private func injectLogoutBridge() {
+        let source = """
+        (function () {
+          function notifyNativeLogout() {
+            var handlers = window.webkit && window.webkit.messageHandlers;
+            if (!handlers) return;
+            var payload = { source: 'statcomm-webview', action: 'logout' };
+            if (handlers.logoutHandler) {
+              handlers.logoutHandler.postMessage(payload);
+            } else if (handlers.iosLogout) {
+              handlers.iosLogout.postMessage(payload);
+            } else if (handlers.nativeLogout) {
+              handlers.nativeLogout.postMessage(payload);
+            }
+          }
+
+          document.addEventListener('submit', function (event) {
+            var form = event.target;
+            if (!form || !form.action) return;
+            if (form.action.indexOf('/logout') !== -1) {
+              notifyNativeLogout();
+            }
+          }, true);
+
+          document.addEventListener('click', function (event) {
+            var target = event.target;
+            while (target && target !== document) {
+              if (target.matches && target.matches('a[href*="/logout"], button[data-ios-logout]')) {
+                notifyNativeLogout();
+                break;
+              }
+              target = target.parentNode;
+            }
+          }, true);
+        })();
+        """
+
+        let script = WKUserScript(source: source, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
+        webView.configuration.userContentController.addUserScript(script)
     }
 }
