@@ -3,12 +3,19 @@ import Security
 
 enum SecureStore {
     private static let service = "StatComm"
+    private static let nativePreviewService = "StatCommNative"
     private static let loginTokenAccount = "loginToken"
 
     static var loginToken: String? {
         get {
             if let token = read(account: loginTokenAccount) {
                 return token
+            }
+
+            if let previewToken = read(account: loginTokenAccount, service: nativePreviewService) {
+                save(previewToken, account: loginTokenAccount)
+                delete(account: loginTokenAccount, service: nativePreviewService)
+                return previewToken
             }
 
             if let legacyToken = UserDefaults.standard.string(forKey: "loginToken") {
@@ -22,16 +29,43 @@ enum SecureStore {
         set {
             if let newValue = newValue {
                 save(newValue, account: loginTokenAccount)
+                delete(account: loginTokenAccount, service: nativePreviewService)
                 UserDefaults.standard.removeObject(forKey: "loginToken")
             } else {
                 delete(account: loginTokenAccount)
+                delete(account: loginTokenAccount, service: nativePreviewService)
                 UserDefaults.standard.removeObject(forKey: "loginToken")
             }
         }
     }
 
     static func clearSession() {
+        PushNotificationCoordinator.logout()
         loginToken = nil
+        [
+            "userId",
+            "userRole",
+            "userEmail",
+            "userFirstName",
+            "userLastName",
+            "userAvatarUrl",
+            "userAddressA",
+            "userAddressB",
+            "userCity",
+            "userState",
+            "userCounty",
+            "userZip",
+            "userCellphone",
+            "userAttachedUnitId",
+            "userAttachedUnitName",
+            "radioChannel",
+            "liveKitWasManuallyConnected",
+            "userTraumaNotifications",
+            "userCardiacNotifications",
+            "userStrokeNotifications",
+            "userInboundEMSNotifications",
+            "userNeedsProfileCompletion"
+        ].forEach(UserDefaults.standard.removeObject)
     }
 
     @discardableResult
@@ -54,13 +88,13 @@ enum SecureStore {
             return true
         }
 
-        var newItem = query
-        newItem[kSecValueData as String] = data
-        newItem[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        return SecItemAdd(newItem as CFDictionary, nil) == errSecSuccess
+        var item = query
+        item[kSecValueData as String] = data
+        item[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        return SecItemAdd(item as CFDictionary, nil) == errSecSuccess
     }
 
-    private static func read(account: String) -> String? {
+    private static func read(account: String, service: String = service) -> String? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -78,7 +112,7 @@ enum SecureStore {
         return String(data: data, encoding: .utf8)
     }
 
-    private static func delete(account: String) {
+    private static func delete(account: String, service: String = service) {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,

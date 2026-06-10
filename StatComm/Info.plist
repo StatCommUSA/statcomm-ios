@@ -2,6 +2,28 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key>
+    <string>StatComm</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(MARKETING_VERSION)</string>
+    <key>CFBundleVersion</key>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>UILaunchStoryboardName</key>
+    <string>LaunchScreen</string>
     <key>UIApplicationSceneManifest</key>
     <dict>
         <key>UIApplicationSupportsMultipleScenes</key>
@@ -15,32 +37,25 @@
                     <string>Default Configuration</string>
                     <key>UISceneDelegateClassName</key>
                     <string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
-                    <key>UISceneStoryboardFile</key>
-                    <string>Main</string>
                 </dict>
             </array>
         </dict>
     </dict>
-
+    <key>NSCameraUsageDescription</key>
+    <string>StatComm uses the camera so you can take patient care photos and upload them to the team chat.</string>
+    <key>NSFaceIDUsageDescription</key>
+    <string>StatComm uses Face ID to unlock your saved login session.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>StatComm uses EMS location only while you have an active patient so hospitals can coordinate inbound care.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>StatComm uses EMS location only while you have an active patient so hospitals can coordinate inbound care.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>StatComm uses your microphone for push-to-talk communication between EMS teams and hospitals.</string>
     <key>UIBackgroundModes</key>
     <array>
-        <string>location</string>
         <string>audio</string>
-        <string>fetch</string>
-        <string>processing</string>
+        <string>location</string>
         <string>remote-notification</string>
     </array>
-
-    <key>BGTaskSchedulerPermittedIdentifiers</key>
-    <array>
-        <string>StatComm.StatComm.heartbeat</string>
-        <string>StatComm.StatComm.tokenrefresh</string>
-    </array>
-
-    <key>NSCameraUsageDescription</key>
-    <string>StatComm may use the camera for secure profile photos and future video communication features.</string>
-
-    <key>NSMicrophoneUsageDescription</key>
-    <string>This app uses your microphone for push-to-talk communication between EMS teams and hospitals.</string>
 </dict>
 </plist>

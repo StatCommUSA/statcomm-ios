@@ -3,358 +3,304 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		839973142E17ABB00012BD5F /* OneSignalServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8399730D2E17ABB00012BD5F /* OneSignalServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		8399731D2E17ADCE0012BD5F /* OneSignalFramework in Frameworks */ = {isa = PBXBuildFile; productRef = 8399731C2E17ADCE0012BD5F /* OneSignalFramework */; };
-		8399731F2E17AE780012BD5F /* OneSignalFramework in Frameworks */ = {isa = PBXBuildFile; productRef = 8399731E2E17AE780012BD5F /* OneSignalFramework */; };
-		839973222E17B7470012BD5F /* LiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = 839973212E17B7470012BD5F /* LiveKit */; };
+		A10000000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000011 /* AppDelegate.swift */; };
+		A10000000000000000000002 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000012 /* SceneDelegate.swift */; };
+		A10000000000000000000003 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000013 /* AppTheme.swift */; };
+		A10000000000000000000004 /* SecureStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000014 /* SecureStore.swift */; };
+		A10000000000000000000005 /* StatCommAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000015 /* StatCommAPI.swift */; };
+		A10000000000000000000006 /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000016 /* LoginViewController.swift */; };
+		A10000000000000000000007 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000017 /* HomeViewController.swift */; };
+		A10000000000000000000008 /* logo-sm.png in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000018 /* logo-sm.png */; };
+		A10000000000000000000066 /* logo-main.png in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000067 /* logo-main.png */; };
+		A10000000000000000000033 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000034 /* LaunchScreen.storyboard */; };
+		A10000000000000000000036 /* RealtimeClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000035 /* RealtimeClient.swift */; };
+		A10000000000000000000038 /* PatientsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000037 /* PatientsViewController.swift */; };
+		A10000000000000000000040 /* DiversionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000039 /* DiversionViewController.swift */; };
+		A10000000000000000000042 /* AccountMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000041 /* AccountMenu.swift */; };
+		A10000000000000000000044 /* NewPatientViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000043 /* NewPatientViewController.swift */; };
+		A10000000000000000000046 /* UnitSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000045 /* UnitSelectionViewController.swift */; };
+		A10000000000000000000048 /* EMSLocationUpdateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000047 /* EMSLocationUpdateManager.swift */; };
+		A10000000000000000000051 /* OneSignalFramework in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000050 /* OneSignalFramework */; };
+		A10000000000000000000053 /* PushNotificationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000052 /* PushNotificationCoordinator.swift */; };
+		A10000000000000000000056 /* RadioService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000055 /* RadioService.swift */; };
+		A10000000000000000000058 /* RadioControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000057 /* RadioControlsView.swift */; };
+		A10000000000000000000074 /* PasskeyCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000075 /* PasskeyCoordinator.swift */; };
+		A10000000000000000000077 /* AppDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000076 /* AppDiagnostics.swift */; };
+		A10000000000000000000082 /* AppHeartbeatCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000083 /* AppHeartbeatCoordinator.swift */; };
+		A10000000000000000000084 /* AppSessionRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000085 /* AppSessionRouter.swift */; };
+		A10000000000000000000060 /* beep-1.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000059 /* beep-1.mp3 */; };
+		A10000000000000000000068 /* ptt-release.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000069 /* ptt-release.mp3 */; };
+		A10000000000000000000070 /* ptt-end.wav in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000071 /* ptt-end.wav */; };
+		A10000000000000000000072 /* ptt-incoming.wav in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000073 /* ptt-incoming.wav */; };
+		A10000000000000000000086 /* ptt-press.wav in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000087 /* ptt-press.wav */; };
+		A10000000000000000000078 /* push-urgent.caf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000079 /* push-urgent.caf */; };
+		A10000000000000000000080 /* push-inbound.caf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000081 /* push-inbound.caf */; };
+		A10000000000000000000063 /* LiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000062 /* LiveKit */; };
+		A10000000000000000000065 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000064 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		839973122E17ABB00012BD5F /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 839972DF2E179A740012BD5F /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 8399730C2E17ABB00012BD5F;
-			remoteInfo = OneSignalServiceExtension;
-		};
-/* End PBXContainerItemProxy section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-		839973192E17ABB00012BD5F /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				839973142E17ABB00012BD5F /* OneSignalServiceExtension.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
-
 /* Begin PBXFileReference section */
-		839972E72E179A740012BD5F /* StatComm.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StatComm.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		8399730D2E17ABB00012BD5F /* OneSignalServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000009 /* StatComm.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StatComm.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000011 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A10000000000000000000012 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		A10000000000000000000013 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		A10000000000000000000014 /* SecureStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureStore.swift; sourceTree = "<group>"; };
+		A10000000000000000000015 /* StatCommAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatCommAPI.swift; sourceTree = "<group>"; };
+		A10000000000000000000016 /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
+		A10000000000000000000017 /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
+		A10000000000000000000018 /* logo-sm.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "logo-sm.png"; path = "StatComm/logo-sm.png"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000067 /* logo-main.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "logo-main.png"; path = "StatComm/logo-main.png"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000034 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		A10000000000000000000035 /* RealtimeClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeClient.swift; sourceTree = "<group>"; };
+		A10000000000000000000037 /* PatientsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientsViewController.swift; sourceTree = "<group>"; };
+		A10000000000000000000039 /* DiversionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiversionViewController.swift; sourceTree = "<group>"; };
+		A10000000000000000000041 /* AccountMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountMenu.swift; sourceTree = "<group>"; };
+		A10000000000000000000043 /* NewPatientViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewPatientViewController.swift; sourceTree = "<group>"; };
+		A10000000000000000000045 /* UnitSelectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnitSelectionViewController.swift; sourceTree = "<group>"; };
+		A10000000000000000000047 /* EMSLocationUpdateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EMSLocationUpdateManager.swift; sourceTree = "<group>"; };
+		A10000000000000000000052 /* PushNotificationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushNotificationCoordinator.swift; sourceTree = "<group>"; };
+		A10000000000000000000054 /* StatComm.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StatComm.entitlements; sourceTree = "<group>"; };
+		A10000000000000000000055 /* RadioService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioService.swift; sourceTree = "<group>"; };
+		A10000000000000000000057 /* RadioControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioControlsView.swift; sourceTree = "<group>"; };
+		A10000000000000000000075 /* PasskeyCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasskeyCoordinator.swift; sourceTree = "<group>"; };
+		A10000000000000000000076 /* AppDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDiagnostics.swift; sourceTree = "<group>"; };
+		A10000000000000000000083 /* AppHeartbeatCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHeartbeatCoordinator.swift; sourceTree = "<group>"; };
+		A10000000000000000000085 /* AppSessionRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSessionRouter.swift; sourceTree = "<group>"; };
+		A10000000000000000000059 /* beep-1.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "beep-1.mp3"; path = "StatComm/beep-1.mp3"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000069 /* ptt-release.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "ptt-release.mp3"; path = "StatComm/ptt-release.mp3"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000071 /* ptt-end.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = "ptt-end.wav"; path = "StatComm/ptt-end.wav"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000073 /* ptt-incoming.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = "ptt-incoming.wav"; path = "StatComm/ptt-incoming.wav"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000087 /* ptt-press.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = "ptt-press.wav"; path = "StatComm/ptt-press.wav"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000079 /* push-urgent.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "push-urgent.caf"; path = "StatComm/push-urgent.caf"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000081 /* push-inbound.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "push-inbound.caf"; path = "StatComm/push-inbound.caf"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000064 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		831EBEE22E35C91A006903D5 /* Exceptions for "StatComm" folder in "OneSignalServiceExtension" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				"alarm-1.caf",
-				"alarm-1.mp3",
-			);
-			target = 8399730C2E17ABB00012BD5F /* OneSignalServiceExtension */;
-		};
-		839972F92E179A750012BD5F /* Exceptions for "StatComm" folder in "StatComm" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 839972E62E179A740012BD5F /* StatComm */;
-		};
-		839973182E17ABB00012BD5F /* Exceptions for "OneSignalServiceExtension" folder in "OneSignalServiceExtension" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 8399730C2E17ABB00012BD5F /* OneSignalServiceExtension */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		839972E92E179A740012BD5F /* StatComm */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				839972F92E179A750012BD5F /* Exceptions for "StatComm" folder in "StatComm" target */,
-				831EBEE22E35C91A006903D5 /* Exceptions for "StatComm" folder in "OneSignalServiceExtension" target */,
-			);
-			path = StatComm;
-			sourceTree = "<group>";
-		};
-		8399730E2E17ABB00012BD5F /* OneSignalServiceExtension */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				839973182E17ABB00012BD5F /* Exceptions for "OneSignalServiceExtension" folder in "OneSignalServiceExtension" target */,
-			);
-			path = OneSignalServiceExtension;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
-
 /* Begin PBXFrameworksBuildPhase section */
-		839972E42E179A740012BD5F /* Frameworks */ = {
+		A10000000000000000000019 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8399731F2E17AE780012BD5F /* OneSignalFramework in Frameworks */,
-				839973222E17B7470012BD5F /* LiveKit in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8399730A2E17ABB00012BD5F /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				8399731D2E17ADCE0012BD5F /* OneSignalFramework in Frameworks */,
+				A10000000000000000000051 /* OneSignalFramework in Frameworks */,
+				A10000000000000000000063 /* LiveKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		839972DE2E179A740012BD5F = {
+		A10000000000000000000020 = {
 			isa = PBXGroup;
 			children = (
-				839972E92E179A740012BD5F /* StatComm */,
-				8399730E2E17ABB00012BD5F /* OneSignalServiceExtension */,
-				8399731B2E17ADCD0012BD5F /* Frameworks */,
-				839972E82E179A740012BD5F /* Products */,
+				A10000000000000000000021 /* StatComm */,
+				A10000000000000000000018 /* logo-sm.png */,
+				A10000000000000000000067 /* logo-main.png */,
+				A10000000000000000000059 /* beep-1.mp3 */,
+				A10000000000000000000069 /* ptt-release.mp3 */,
+				A10000000000000000000071 /* ptt-end.wav */,
+				A10000000000000000000073 /* ptt-incoming.wav */,
+				A10000000000000000000087 /* ptt-press.wav */,
+				A10000000000000000000079 /* push-urgent.caf */,
+				A10000000000000000000081 /* push-inbound.caf */,
+				A10000000000000000000022 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		839972E82E179A740012BD5F /* Products */ = {
+		A10000000000000000000021 /* StatComm */ = {
 			isa = PBXGroup;
 			children = (
-				839972E72E179A740012BD5F /* StatComm.app */,
-				8399730D2E17ABB00012BD5F /* OneSignalServiceExtension.appex */,
+				A10000000000000000000010 /* Info.plist */,
+				A10000000000000000000054 /* StatComm.entitlements */,
+				A10000000000000000000064 /* Assets.xcassets */,
+				A10000000000000000000034 /* LaunchScreen.storyboard */,
+				A10000000000000000000011 /* AppDelegate.swift */,
+				A10000000000000000000012 /* SceneDelegate.swift */,
+				A10000000000000000000013 /* AppTheme.swift */,
+				A10000000000000000000014 /* SecureStore.swift */,
+				A10000000000000000000076 /* AppDiagnostics.swift */,
+				A10000000000000000000083 /* AppHeartbeatCoordinator.swift */,
+				A10000000000000000000085 /* AppSessionRouter.swift */,
+				A10000000000000000000015 /* StatCommAPI.swift */,
+				A10000000000000000000035 /* RealtimeClient.swift */,
+				A10000000000000000000016 /* LoginViewController.swift */,
+				A10000000000000000000017 /* HomeViewController.swift */,
+				A10000000000000000000037 /* PatientsViewController.swift */,
+				A10000000000000000000039 /* DiversionViewController.swift */,
+				A10000000000000000000041 /* AccountMenu.swift */,
+				A10000000000000000000043 /* NewPatientViewController.swift */,
+				A10000000000000000000045 /* UnitSelectionViewController.swift */,
+				A10000000000000000000047 /* EMSLocationUpdateManager.swift */,
+				A10000000000000000000052 /* PushNotificationCoordinator.swift */,
+				A10000000000000000000055 /* RadioService.swift */,
+				A10000000000000000000057 /* RadioControlsView.swift */,
+				A10000000000000000000075 /* PasskeyCoordinator.swift */,
+			);
+			path = StatComm;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000022 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000009 /* StatComm.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		8399731B2E17ADCD0012BD5F /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		839972E62E179A740012BD5F /* StatComm */ = {
+		A10000000000000000000023 /* StatComm */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 839972FA2E179A750012BD5F /* Build configuration list for PBXNativeTarget "StatComm" */;
+			buildConfigurationList = A10000000000000000000024 /* Build configuration list for PBXNativeTarget "StatComm" */;
 			buildPhases = (
-				839972E32E179A740012BD5F /* Sources */,
-				839972E42E179A740012BD5F /* Frameworks */,
-				839972E52E179A740012BD5F /* Resources */,
-				839973192E17ABB00012BD5F /* Embed Foundation Extensions */,
+				A10000000000000000000025 /* Sources */,
+				A10000000000000000000019 /* Frameworks */,
+				A10000000000000000000026 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				839973132E17ABB00012BD5F /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				839972E92E179A740012BD5F /* StatComm */,
 			);
 			name = StatComm;
 			packageProductDependencies = (
-				8399731E2E17AE780012BD5F /* OneSignalFramework */,
-				839973212E17B7470012BD5F /* LiveKit */,
+				A10000000000000000000050 /* OneSignalFramework */,
+				A10000000000000000000062 /* LiveKit */,
 			);
 			productName = StatComm;
-			productReference = 839972E72E179A740012BD5F /* StatComm.app */;
+			productReference = A10000000000000000000009 /* StatComm.app */;
 			productType = "com.apple.product-type.application";
-		};
-		8399730C2E17ABB00012BD5F /* OneSignalServiceExtension */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 839973152E17ABB00012BD5F /* Build configuration list for PBXNativeTarget "OneSignalServiceExtension" */;
-			buildPhases = (
-				839973092E17ABB00012BD5F /* Sources */,
-				8399730A2E17ABB00012BD5F /* Frameworks */,
-				8399730B2E17ABB00012BD5F /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				8399730E2E17ABB00012BD5F /* OneSignalServiceExtension */,
-			);
-			name = OneSignalServiceExtension;
-			packageProductDependencies = (
-				8399731C2E17ADCE0012BD5F /* OneSignalFramework */,
-			);
-			productName = OneSignalServiceExtension;
-			productReference = 8399730D2E17ABB00012BD5F /* OneSignalServiceExtension.appex */;
-			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		839972DF2E179A740012BD5F /* Project object */ = {
+		A10000000000000000000027 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1640;
 				LastUpgradeCheck = 1640;
 				TargetAttributes = {
-					839972E62E179A740012BD5F = {
-						CreatedOnToolsVersion = 16.4;
-					};
-					8399730C2E17ABB00012BD5F = {
+					A10000000000000000000023 = {
 						CreatedOnToolsVersion = 16.4;
 					};
 				};
 			};
-			buildConfigurationList = 839972E22E179A740012BD5F /* Build configuration list for PBXProject "StatComm" */;
+			buildConfigurationList = A10000000000000000000028 /* Build configuration list for PBXProject "StatComm" */;
+			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = 839972DE2E179A740012BD5F;
-			minimizedProjectReferenceProxies = 1;
+			mainGroup = A10000000000000000000020;
 			packageReferences = (
-				839973072E17A9DD0012BD5F /* XCRemoteSwiftPackageReference "OneSignal-iOS-SDK" */,
-				839973202E17B3AE0012BD5F /* XCRemoteSwiftPackageReference "client-sdk-swift" */,
+				A10000000000000000000049 /* XCRemoteSwiftPackageReference "OneSignal-iOS-SDK" */,
+				A10000000000000000000061 /* XCRemoteSwiftPackageReference "client-sdk-swift" */,
 			);
-			preferredProjectObjectVersion = 77;
-			productRefGroup = 839972E82E179A740012BD5F /* Products */;
+			productRefGroup = A10000000000000000000022 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				839972E62E179A740012BD5F /* StatComm */,
-				8399730C2E17ABB00012BD5F /* OneSignalServiceExtension */,
+				A10000000000000000000023 /* StatComm */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		839972E52E179A740012BD5F /* Resources */ = {
+		A10000000000000000000026 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8399730B2E17ABB00012BD5F /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				A10000000000000000000008 /* logo-sm.png in Resources */,
+				A10000000000000000000066 /* logo-main.png in Resources */,
+				A10000000000000000000033 /* LaunchScreen.storyboard in Resources */,
+				A10000000000000000000060 /* beep-1.mp3 in Resources */,
+				A10000000000000000000068 /* ptt-release.mp3 in Resources */,
+				A10000000000000000000070 /* ptt-end.wav in Resources */,
+				A10000000000000000000072 /* ptt-incoming.wav in Resources */,
+				A10000000000000000000086 /* ptt-press.wav in Resources */,
+				A10000000000000000000078 /* push-urgent.caf in Resources */,
+				A10000000000000000000080 /* push-inbound.caf in Resources */,
+				A10000000000000000000065 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		839972E32E179A740012BD5F /* Sources */ = {
+		A10000000000000000000025 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		839973092E17ABB00012BD5F /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				A10000000000000000000001 /* AppDelegate.swift in Sources */,
+				A10000000000000000000002 /* SceneDelegate.swift in Sources */,
+				A10000000000000000000003 /* AppTheme.swift in Sources */,
+				A10000000000000000000004 /* SecureStore.swift in Sources */,
+				A10000000000000000000005 /* StatCommAPI.swift in Sources */,
+				A10000000000000000000036 /* RealtimeClient.swift in Sources */,
+				A10000000000000000000006 /* LoginViewController.swift in Sources */,
+				A10000000000000000000007 /* HomeViewController.swift in Sources */,
+				A10000000000000000000038 /* PatientsViewController.swift in Sources */,
+				A10000000000000000000040 /* DiversionViewController.swift in Sources */,
+				A10000000000000000000042 /* AccountMenu.swift in Sources */,
+				A10000000000000000000044 /* NewPatientViewController.swift in Sources */,
+				A10000000000000000000046 /* UnitSelectionViewController.swift in Sources */,
+				A10000000000000000000048 /* EMSLocationUpdateManager.swift in Sources */,
+				A10000000000000000000053 /* PushNotificationCoordinator.swift in Sources */,
+				A10000000000000000000056 /* RadioService.swift in Sources */,
+				A10000000000000000000058 /* RadioControlsView.swift in Sources */,
+				A10000000000000000000074 /* PasskeyCoordinator.swift in Sources */,
+				A10000000000000000000077 /* AppDiagnostics.swift in Sources */,
+				A10000000000000000000082 /* AppHeartbeatCoordinator.swift in Sources */,
+				A10000000000000000000084 /* AppSessionRouter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXTargetDependency section */
-		839973132E17ABB00012BD5F /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 8399730C2E17ABB00012BD5F /* OneSignalServiceExtension */;
-			targetProxy = 839973122E17ABB00012BD5F /* PBXContainerItemProxy */;
+/* Begin XCRemoteSwiftPackageReference section */
+		A10000000000000000000049 /* XCRemoteSwiftPackageReference "OneSignal-iOS-SDK" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/OneSignal/OneSignal-iOS-SDK";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.2.14;
+			};
 		};
-/* End PBXTargetDependency section */
+		A10000000000000000000061 /* XCRemoteSwiftPackageReference "client-sdk-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/livekit/client-sdk-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.6.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A10000000000000000000050 /* OneSignalFramework */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000049 /* XCRemoteSwiftPackageReference "OneSignal-iOS-SDK" */;
+			productName = OneSignalFramework;
+		};
+		A10000000000000000000062 /* LiveKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000061 /* XCRemoteSwiftPackageReference "client-sdk-swift" */;
+			productName = LiveKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCBuildConfiguration section */
-		839972FB2E179A750012BD5F /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = StatComm/StatComm.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
-				DEVELOPMENT_TEAM = UVL3D8UZXU;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = StatComm/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = StatComm;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "This app needs your location even in the background to assist EMS coordination.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This app uses your location to help coordinate EMS operations.";
-				INFOPLIST_KEY_NSUserTrackingUsageDescription = "This identifier is used to send you relevant notifications.";
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = StatComm.StatComm;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Debug;
-		};
-		839972FC2E179A750012BD5F /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = StatComm/StatComm.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
-				DEVELOPMENT_TEAM = UVL3D8UZXU;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = StatComm/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = StatComm;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "This app needs your location even in the background to assist EMS coordination.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This app uses your location to help coordinate EMS operations.";
-				INFOPLIST_KEY_NSUserTrackingUsageDescription = "This identifier is used to send you relevant notifications.";
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = StatComm.StatComm;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Release;
-		};
-		839972FD2E179A750012BD5F /* Debug */ = {
+		A10000000000000000000029 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -372,7 +318,6 @@
 				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
@@ -381,8 +326,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = UVL3D8UZXU;
+				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -400,194 +344,114 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
 		};
-		839972FE2E179A750012BD5F /* Release */ = {
+		A10000000000000000000030 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = UVL3D8UZXU;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		839973162E17ABB00012BD5F /* Debug */ = {
+		A10000000000000000000031 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = OneSignalServiceExtension/OneSignalServiceExtension.entitlements;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = StatComm/StatComm.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = UVL3D8UZXU;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = OneSignalServiceExtension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = OneSignalServiceExtension;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StatComm/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = StatComm.StatComm.OneSignalServiceExtension;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = StatComm.StatComm;
+				PRODUCT_NAME = StatComm;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
-		839973172E17ABB00012BD5F /* Release */ = {
+		A10000000000000000000032 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = OneSignalServiceExtension/OneSignalServiceExtension.entitlements;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = StatComm/StatComm.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = UVL3D8UZXU;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = OneSignalServiceExtension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = OneSignalServiceExtension;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StatComm/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = StatComm.StatComm.OneSignalServiceExtension;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = StatComm.StatComm;
+				PRODUCT_NAME = StatComm;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		839972E22E179A740012BD5F /* Build configuration list for PBXProject "StatComm" */ = {
+		A10000000000000000000024 /* Build configuration list for PBXNativeTarget "StatComm" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				839972FD2E179A750012BD5F /* Debug */,
-				839972FE2E179A750012BD5F /* Release */,
+				A10000000000000000000031 /* Debug */,
+				A10000000000000000000032 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		839972FA2E179A750012BD5F /* Build configuration list for PBXNativeTarget "StatComm" */ = {
+		A10000000000000000000028 /* Build configuration list for PBXProject "StatComm" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				839972FB2E179A750012BD5F /* Debug */,
-				839972FC2E179A750012BD5F /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		839973152E17ABB00012BD5F /* Build configuration list for PBXNativeTarget "OneSignalServiceExtension" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				839973162E17ABB00012BD5F /* Debug */,
-				839973172E17ABB00012BD5F /* Release */,
+				A10000000000000000000029 /* Debug */,
+				A10000000000000000000030 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		839973072E17A9DD0012BD5F /* XCRemoteSwiftPackageReference "OneSignal-iOS-SDK" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/OneSignal/OneSignal-iOS-SDK";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.2.14;
-			};
-		};
-		839973202E17B3AE0012BD5F /* XCRemoteSwiftPackageReference "client-sdk-swift" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/livekit/client-sdk-swift";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.6.1;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		8399731C2E17ADCE0012BD5F /* OneSignalFramework */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 839973072E17A9DD0012BD5F /* XCRemoteSwiftPackageReference "OneSignal-iOS-SDK" */;
-			productName = OneSignalFramework;
-		};
-		8399731E2E17AE780012BD5F /* OneSignalFramework */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 839973072E17A9DD0012BD5F /* XCRemoteSwiftPackageReference "OneSignal-iOS-SDK" */;
-			productName = OneSignalFramework;
-		};
-		839973212E17B7470012BD5F /* LiveKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 839973202E17B3AE0012BD5F /* XCRemoteSwiftPackageReference "client-sdk-swift" */;
-			productName = LiveKit;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = 839972DF2E179A740012BD5F /* Project object */;
+	rootObject = A10000000000000000000027 /* Project object */;
 }
